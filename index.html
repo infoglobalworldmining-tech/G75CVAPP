@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>G75 CV APP - Concessions Verification</title>
 <meta property="og:title" content="G75 CV APP - Concessions Verification">
 <meta property="og:description" content="Gold Mining Ghana - ...A Smile on Every Face">
@@ -10,42 +8,24 @@
 body{margin:0;font-family:Arial;background:#eef2f7;color:#0a1a3d;text-align:center;padding:16px}
 .logo{width:100%;max-width:340px;border-radius:18px}
 input{width:100%;max-width:540px;padding:16px;font-size:16px;border-radius:14px;border:2px solid #0a1a3d;box-sizing:border-box;margin:14px 0}
-.btn{display:block;max-width:540px;margin:12px auto;padding:18px;border-radius:16px;color:white;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.verify{background:linear-gradient(90deg,#0a1a3d,#b8860b)}
-.report{background:#e60000}.official{background:#0097b2}.gps{background:#4CAF50}
-.card{background:white;max-width:540px;margin:12px auto;padding:18px;border-radius:18px;text-align:left;line-height:1.6}
-.tag{display:inline-block;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px;background:#e6f7e6;color:#137333}
-.notfound{background:#ffe6e6;color:#b00020}
-.qr{display:block;margin:14px auto;width:160px;height:160px}
-.slogan{margin-top:34px;font-style:italic;font-size:18px}
-.small{color:#666;font-size:13px;line-height:1.5;max-width:540px;margin:14px auto}
-.section{display:none}
-</style>
-</head>
-<body>
+.btn{display:block;max-width:540px;margin:12px auto;padding:18px;border-radius:16px;color:#fff;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer}
+.verify{background:linear-gradient(90deg,#0a1a3d,#b8860b)}.report{background:#e60000}.official{background:#0097b2}.gps{background:#4CAF50}
+.card{background:#fff;max-width:540px;margin:12px auto;padding:18px;border-radius:18px;text-align:left;line-height:1.6}
+.tag{background:#e6f7e6;color:#137333;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.notfound{background:#ffe6e6;color:#b00020}.qr{display:block;margin:14px auto;width:160px;height:160px}
+.slogan{margin-top:34px;font-style:italic;font-size:18px}.small{color:#666;font-size:13px;line-height:1.5;max-width:540px;margin:14px auto}.section{display:none}
+</style></head><body>
 <img class="logo" src="logo.jpeg" alt="G75 CV APP">
-<h2>CONCESSIONS VERIFICATION</h2>
-<p>Gold Mining Ghana</p>
+<h2>CONCESSIONS VERIFICATION</h2><p>Gold Mining Ghana</p>
 <button class="btn verify" onclick="show('searchBox')">SEARCH / VERIFY</button>
-<div id="searchBox" class="section">
-<input id="q" placeholder="Search company, licence code, mine or district" oninput="search()">
-<button class="btn verify" onclick="search()">VERIFY NOW</button>
-<div id="results"></div>
-</div>
+<div id="searchBox" class="section"><input id="q" placeholder="Search company, licence code, mine or district" oninput="search()"><button class="btn verify" onclick="search()">VERIFY NOW</button><div id="results"></div></div>
 <button class="btn gps" onclick="show('gpsBox')">GPS CHECK</button>
-<div id="gpsBox" class="section">
-<div class="card"><b>GPS CHECK</b><br>Enter coordinates to check against concession boundary.<br>
-<input id="lat" placeholder="Latitude e.g. 6.6885">
-<input id="lng" placeholder="Longitude e.g. -1.6244">
-<button class="btn gps" onclick="gpsCheck()">CHECK GPS</button>
-<p id="gpsResult"></p></div>
-</div>
+<div id="gpsBox" class="section"><div class="card"><b>GPS CHECK</b><br>Enter coordinates to check against concession boundary.<br><input id="lat" placeholder="Latitude e.g. 6.6885"><input id="lng" placeholder="Longitude e.g. -1.6244"><button class="btn gps" onclick="gpsCheck()">CHECK GPS</button><p id="gpsResult"></p></div></div>
 <a class="btn report" href="https://wa.me/233249473132?text=Hello%20G75%20CV%20APP%2C%20I%20want%20to%20report%20a%20suspected%20fake%20concession" target="_blank">REPORT FAKE ON WHATSAPP</a>
-<a class="btn official" href="https://miningrepository.mincom.gov.gh" target="_blank">MINERALS COMMISSION REPOSITORY</a>
-<a class="btn official" href="https://miningrepository.mincom.gov.gh/map" target="_blank">OFFICIAL CADASTRE MAP</a>
 <a class="btn official" href="https://www.mincom.gov.gh/list-of-minerals-licences/" target="_blank">CONFIRM ON MINERALS COMMISSION SITE</a>
 <p class="small">First checking from published Minerals Commission register. Final legal verification is Minerals Commission Ghana only. Do not pay based on this app alone.</p>
 <p class="slogan">...A Smile on Every Face<br><span style="font-size:13px;font-style:normal;color:#555;">By Dr. Kodie | General75</span></p>
+<p class="small">©️ G75CVAPP 2026</p>
 <script>
 const raw=[
 ["PL-5/4/Vol.5","Bugudon 2 Company Limited"],["PL-6/303","Asanko Gold Ghana Limited"],["ML6/8","Asanko Gold Ghana Limited"],["MC.113/Vol.4","Ghana Manganese Company Limited"],["PL3/32","AUB International Ghana Limited"],["PL6/264","Owere Mines Ltd"],["RL2/191","China Zinzheng Ghana Friendliness Development Company Ltd"],["PL6/15","Perseus Mining Ghana Limited"],["PL3/30/Vol.3","Nevsum Resources Ltd"],["PL2/4","Golden Star (Wassa) Ltd"],["PL2/47","Golden Star (Wassa) Ltd"],["PL2/192/VOL.5","Adamus Resources Ghana Limited"],["PL2/387","Adamus Resources Ghana Limited"],["PL2/57","Adamus Resources Ghana Limited"],["PL2/18","Multi Wall Paper Sac"],["PL2/206","Xia Honghui Mining Company Limited and Amenfi Mining Company Limited"],["PL2/244","Crisphil Goldfields Limited"],["RL2/165","Gan He Mining Resources Development Company Ltd"],["ML-2/2","Gold Fields Ghana Limited"],["ML-2/3","Gold Fields Ghana Limited"],["ML2/5","Gold Fields Ghana Limited"],["ML5/2","Akoase Resources Limited"],["RL5/61","Amikoma Company Limited"],["PL6/122","Anglogold Ashanti (Ghana) Limited"],["PL6/22","Anglogold Ashanti (Ghana) Limited"],["PL2/538","Anglogold Ashanti (Ghana) Limited"],["PL6/8","Asanko Gold Ghana Limited"],["PL6/32","Asanko Gold Ghana Limited"],["PL6/370","BSD Mining Limited"],["PL6/369","BSD Mining Limited"],["ML-GH/114","Cayco Ghana Ltd"],["RL6/93","Charlie and Sons Company Ltd"],["PL2/156","Gold Fields Ghana Limited"],["ML2/4","Gold Fields Ghana Limited"],["PL7/112","Golden Team Mining Company Ltd"],["MC8/SF2","Great Consolidated Diamonds (Gh) Limited"],["ML6/7","Kibi Goldfields Limited"],["RL5/41","Mos Mining Company Limited"],["RL7/2","Newmont Ghana Gold Limited"],["RL5/51","Palazzo Mining Ghana Ltd"],["PL8/19","Savanna Cement Company Limited"],["PL9/29","Cardinal Namdini Mining Ltd"],["RL2/153","Swed Mining Ghana Ltd"],["RL5/14","West Africa Quarries Limited"],
@@ -53,10 +33,8 @@ const raw=[
 ["MC-9/SF2 (Fiankuma 1)","Anglogold Ashanti (Ghana) Limited"],["MC-9/SF2 (Fiankuma 2)","Anglogold Ashanti (Ghana) Limited"],["PL-2/192/Vol.5 (Ebi Teleku Bokazo)","Adamus Resources Ghana Limited"],["PL-6/321 (Edwenase)","Emerald Mining Ventures Limited"],["PL-5/126 (Ntronang 2)","Newmont Golden Ridge Limited"],["RL-7/2 (Kenyase 5)","Newmont Ghana Gold Limited"],["PL-10/5 (Julie B)","Phoenix Resources Limited"],["PL-2/12 (Prestea)","Golden Star (Bogoso/ Prestea) Ltd"],["RL-7/2 (Kenyase 3)","Newmont Ghana Gold Limited"],["RL-7/2 (Kenyase 1)","Newmont Ghana Gold Limited"],["RL-7/2 (Yamfo 1)","Newmont Ghana Gold Limited"],["RL-7/2 (Yamfo 2)","Newmont Ghana Gold Limited"],["RL-7/2 (Kenyase 2)","Newmont Ghana Gold Limited"],["RL-7/2 (Yamfo 4)","Newmont Ghana Gold Limited"],["RL-7/2 (Yamfo 3)","Newmont Ghana Gold Limited"],["PL-8/19","Savanna Cement Company Limited"],["RL-6/78 (Afiefiso)","Tripple Key Company Limited"],["RL-6/146 (Prawkaw South)","Socorro Investments Ltd"],["RL-2/185 (Wassa Akropong)","Dharani Ghaminex Limited"],["PL-5/95 (Nsutam)","Narawa Company Limited"],["PL6/393","Heritage Imperial Company Limited"],["PL-5/212 (Muoso)","Xtra Gold Mining Limited"],["PL-5/140 (Banso)","Xtra Gold Mining Limited"],["RL-6/78 (Apenimadi)","Tripple Key Company Limited"],["RL-6/149 (Prawkaw North)","Socorro Investments Ltd"],["RML-5/9 (Akyem Takyiman)","Med Mining Company Limited"],["PL-5/178 (Apinaman A)","M. A. Resources Limited"],["PL-5/152L","FGM Resources Ghana Limited"],["PL-2/151 (Lima South A B and C)","Abosso Goldfields Limited"],["RL.5/90","Habilass Resources Company Limited"],["ML-2/164","TransAtlantic Logistics Limited"],["ML-LAYER/165","Narawa Company Ltd"],["ML-GH/166","Golden Star (wassa) Ltd"],["ML-5/167","M.A Resources Ltd"],["ML-2/168","TransAtlantic Logistics Limited"],["ML-2/169","Mensin Gold Bibiani Limited"],["ML6/9","Asanko Gold Gh. Ltd"],["ML2/25","Golden Star Exploration Gh. Ltd"],["ML2/17","Koantwi Mining Co. Ltd"]
 ];
 const data=raw.map(x=>({code:x[0],company:x[1],mine:"See Minerals Commission",mineral:"See Minerals Commission",region:"Ghana",district:"See Minerals Commission",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Valid"}));
-function show(id){let el=document.getElementById(id);el.style.display=el.style.display=='block'?'none':'block';if(id=='searchBox'&&el.style.display=='block')search();}
-function search(){let q=document.getElementById('q').value.toLowerCase().trim();let list=data.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));document.getElementById('results').innerHTML=list.length?list.map(x=>{let link=location.origin+location.pathname+'?code='+encodeURIComponent(x.code);let qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(link);return '<div class="card"><b>'+x.company+'</b><br><span class="tag">Valid</span><br><br>Licence Code: <b>'+x.code+'</b><br>Mine: '+x.mine+'<br>Mineral: '+x.mineral+'<br>Region: '+x.region+'<br>District: '+x.district+'<br>Concession Size: '+x.size+'<br>Date Granted: '+x.granted+'<br>Expiry Date: '+x.expiry+'<br>Type: '+x.type+'<img class="qr" src="'+qr+'"><p style="text-align:center" class="small">Scan QR to verify this concession</p></div>';}).join(''):'<div class="card"><span class="tag notfound">Not Found</span><br><br>Not in published register. Do not pay. Report it or verify with Minerals Commission.</div>';}
-function gpsCheck(){let lat=document.getElementById('lat').value,lng=document.getElementById('lng').value;document.getElementById('gpsResult').innerHTML=(!lat||!lng)?'Enter latitude and longitude.':'Coordinates received: '+lat+', '+lng+'<br><b>Boundary check pending:</b> concession polygon data from cadastre is needed before inside/outside can be confirmed.';}
-let code=new URLSearchParams(location.search).get('code');if(code){document.getElementById('q').value=code;show('searchBox');}
-</script>
-</body>
-</html>
+function show(id){let e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block';if(id=='searchBox'&&e.style.display=='block')search()}
+function search(){let q=document.getElementById('q').value.toLowerCase().trim();let l=data.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));document.getElementById('results').innerHTML=l.length?l.map(x=>{let qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.origin+location.pathname+'?code='+x.code);return '<div class="card"><b>'+x.company+'</b><br><span class="tag">Valid</span><br><br>Licence Code: <b>'+x.code+'</b><br>Mine: '+x.mine+'<br>Mineral: '+x.mineral+'<br>Region: '+x.region+'<br>District: '+x.district+'<br>Concession Size: '+x.size+'<br>Date Granted: '+x.granted+'<br>Expiry Date: '+x.expiry+'<br>Type: '+x.type+'<img class="qr" src="'+qr+'"><p style="text-align:center" class="small">Scan QR to verify</p></div>'}).join(''):'<div class="card"><span class="tag notfound">Not Found</span><br><br>Not in published register. Do not pay.</div>'}
+function gpsCheck(){let a=document.getElementById('lat').value,b=document.getElementById('lng').value;document.getElementById('gpsResult').innerHTML=(!a||!b)?'Enter latitude and longitude.':'Coordinates: '+a+', '+b+'<br><b>Boundary check pending:</b> cadastre polygon data needed.'}
+let c=new URLSearchParams(location.search).get('code');if(c){document.getElementById('q').value=c;show('searchBox')}
+</script></body></html>

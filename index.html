@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G75 CV APP - Concessions Verification</title>
+<meta property="og:title" content="G75 CV APP - Concessions Verification">
+<meta property="og:description" content="Gold Mining Ghana - ...A Smile on Every Face">
+<style>
+body{margin:0;font-family:Arial;background:#eef2f7;color:#0a1a3d;text-align:center;padding:16px}
+.logo{width:100%;max-width:340px;border-radius:18px}
+input{width:100%;max-width:540px;padding:16px;font-size:16px;border-radius:14px;border:2px solid #0a1a3d;box-sizing:border-box;margin:14px 0}
+.btn{display:block;max-width:540px;margin:10px auto;padding:16px;border-radius:14px;color:white;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:16px;cursor:pointer}
+.verify{background:linear-gradient(90deg,#0a1a3d,#b8860b)}
+.report{background:#e60000}.official{background:#0097b2}.gps{background:#4CAF50}
+.card{background:white;max-width:540px;margin:12px auto;padding:18px;border-radius:18px;text-align:left;line-height:1.6}
+.tag{display:inline-block;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px;background:#e6f7e6;color:#137333}
+.notfound{background:#ffe6e6;color:#b00020}
+.qr{display:block;margin:14px auto;width:160px;height:160px}
+.slogan{margin-top:34px;font-style:italic;font-size:18px}
+.small{color:#666;font-size:13px;line-height:1.5;max-width:540px;margin:14px auto}
+</style>
+</head>
+<body>
+<img class="logo" src="LOGO_URL_HERE" alt="G75 CV APP">
+<h2>CONCESSIONS VERIFICATION</h2>
+<p>Gold Mining • Ghana</p>
+
+<input id="q" placeholder="Search company, licence code, mine or district">
+<button class="btn verify" onclick="search()">🔍 SEARCH / VERIFY</button>
+<div id="results"></div>
+
+<div class="card">
+<b>📍 GPS CHECK</b><br>
+Enter coordinates to check later against concession boundary.<br><br>
+<input id="lat" placeholder="Latitude e.g. 6.6885">
+<input id="lng" placeholder="Longitude e.g. -1.6244">
+<button class="btn gps" onclick="gpsCheck()">CHECK GPS</button>
+<p id="gpsResult"></p>
+</div>
+
+<a class="btn report" href="https://wa.me/233249473132?text=Hello%20G75%20CV%20APP%2C%20I%20want%20to%20report%20a%20suspected%20fake%20concession" target="_blank">🚨 REPORT FAKE ON WHATSAPP</a>
+<a class="btn official" href="https://www.mincom.gov.gh/list-of-minerals-licences/" target="_blank">CONFIRM ON MINERALS COMMISSION SITE</a>
+
+<p class="small">First checking from published Minerals Commission register. Final legal verification is Minerals Commission Ghana only. Do not pay based on this app alone.</p>
+<p class="slogan">...A Smile on Every Face ❤️<br><span style="font-size:13px;font-style:normal;color:#555;">By Dr. Kodie | General75</span></p>
+
+<script>
+const data=[
+{code:"PL-6/303",company:"Asanko Gold Ghana Limited",mine:"Asanko",mineral:"Gold",region:"Ashanti",district:"Amansie West",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"ML6/8",company:"Asanko Gold Ghana Limited",mine:"Asanko",mineral:"Gold",region:"Ashanti",district:"Amansie West",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"PL6/15",company:"Perseus Mining Ghana Limited",mine:"Edikan",mineral:"Gold",region:"Central",district:"Upper Denkyira West",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"PL6/122",company:"Anglogold Ashanti (Ghana) Limited",mine:"Obuasi / Iduapriem",mineral:"Gold",region:"Ashanti / Western",district:"Obuasi / Tarkwa",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"PL9/29",company:"Cardinal Namdini Mining Ltd",mine:"Namdini",mineral:"Gold",region:"Upper East",district:"Talensi",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"ML-2/2",company:"Gold Fields Ghana Limited",mine:"Tarkwa",mineral:"Gold",region:"Western",district:"Tarkwa-Nsuaem",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"},
+{code:"PL2/192/VOL.5",company:"Adamus Resources Ghana Limited",mine:"Nzema",mineral:"Gold",region:"Western",district:"Ellembelle",size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Active"}
+];
+function search(){
+ let q=document.getElementById('q').value.toLowerCase().trim();
+ let list=data.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
+ document.getElementById('results').innerHTML=list.length?list.map(x=>{
+  let link=location.origin+location.pathname+'?code='+encodeURIComponent(x.code);
+  let qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(link);
+  return `<div class="card"><b>${x.company}</b><br><span class="tag">✓ ${x.status}</span><br><br>
+  Licence Code: <b>${x.code}</b><br>Mine: ${x.mine}<br>Mineral: ${x.mineral}<br>
+  Region: ${x.region}<br>District: ${x.district}<br>Concession Size: ${x.size}<br>
+  Date Granted: ${x.granted}<br>Expiry Date: ${x.expiry}<br>Type: ${x.type}
+  <img class="qr" src="${qr}"><p style="text-align:center" class="small">Scan QR to verify this concession</p></div>`;
+ }).join(''):'<div class="card"><span class="tag notfound">❌ Not Found</span><br><br>Not in published register. Do not pay. Report it or verify with Minerals Commission.</div>';
+}
+function gpsCheck(){
+ let lat=document.getElementById('lat').value, lng=document.getElementById('lng').value;
+ document.getElementById('gpsResult').innerHTML=(!lat||!lng)?'Enter latitude and longitude.':
+ 'Coordinates received: '+lat+', '+lng+'<br><b>Boundary check pending:</b> concession polygon data from cadastre is needed before inside/outside can be confirmed.';
+}
+let code=new URLSearchParams(location.search).get('code');
+if(code) document.getElementById('q').value=code;
+search();
+</script>
+</body>
+</html>

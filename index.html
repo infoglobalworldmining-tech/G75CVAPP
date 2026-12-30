@@ -24,7 +24,7 @@ input{width:100%;max-width:540px;padding:16px;font-size:16px;border-radius:14px;
 <button class="btn gps" onclick="show('gpsBox')">GPS CHECK</button>
 <div id="gpsBox" class="section"><div class="card"><b>GPS CHECK</b><br>Enter coordinates to check against concession boundary.<br><input id="lat" placeholder="Latitude e.g. 6.6885"><input id="lng" placeholder="Longitude e.g. -1.6244"><button class="btn gps" onclick="gpsCheck()">CHECK GPS</button><p id="gpsResult"></p></div></div>
 <a class="btn report" href="https://wa.me/233249473132?text=Hello%20G75%20CV%20APP%2C%20I%20want%20to%20report%20a%20suspected%20fake%20concession" target="_blank">REPORT FAKE ON WHATSAPP</a>
-<a class="btn official" href="https://www.mincom.gov.gh/list-of-minerals-licences/" target="_blank">CONFIRM ON MINERALS COMMISSION SITE</a>
+<button class="btn official" onclick="confirmMincom()">CONFIRM ON MINERALS COMMISSION SITE</button>
 <p class="small">First checking from published Minerals Commission register. Final legal verification is Minerals Commission Ghana only. Do not pay based on this app alone.</p>
 <p class="slogan">...A Smile on Every Face<br><span style="font-size:13px;font-style:normal;color:#555;">By Dr. Kodie | General75</span></p>
 <p class="small">©️ G75CVAPP 2026</p>
@@ -38,5 +38,6 @@ const data=raw.map(x=>({code:x[0],company:x[1],mine:"See Minerals Commission",mi
 function show(id){let e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block';if(id=='searchBox'&&e.style.display=='block')search()}
 function search(){let q=document.getElementById('q').value.toLowerCase().trim();let l=data.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));document.getElementById('results').innerHTML=l.length?l.map(x=>{let qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.origin+location.pathname+'?code='+x.code);return '<div class="card"><b>'+x.company+'</b><br><span class="tag">Valid</span><br><br>Licence Code: <b>'+x.code+'</b><br>Mine: '+x.mine+'<br>Mineral: '+x.mineral+'<br>Region: '+x.region+'<br>District: '+x.district+'<br>Concession Size: '+x.size+'<br>Date Granted: '+x.granted+'<br>Expiry Date: '+x.expiry+'<br>Type: '+x.type+'<img class="qr" src="'+qr+'"><p style="text-align:center" class="small">Scan QR to verify</p></div>'}).join(''):'<div class="card"><span class="tag notfound">Not Found</span><br><br>Not in published register. Do not pay.</div>'}
 function gpsCheck(){let a=document.getElementById('lat').value,b=document.getElementById('lng').value;document.getElementById('gpsResult').innerHTML=(!a||!b)?'Enter latitude and longitude.':'Coordinates: '+a+', '+b+'<br><b>Boundary check pending:</b> cadastre polygon data needed.'}
+function confirmMincom(){let q=document.getElementById('q').value.trim();if(!q){alert('Search company or licence code first');return}let url='https://www.mincom.gov.gh/list-of-minerals-licences/#:~:text='+encodeURIComponent(q);window.open(url,'_blank')}
 let c=new URLSearchParams(location.search).get('code');if(c){document.getElementById('q').value=c;show('searchBox')}
 </script></body></html>

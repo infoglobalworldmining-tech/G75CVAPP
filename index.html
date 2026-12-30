@@ -9,7 +9,7 @@ body{margin:0;font-family:Arial;background:#eef2f7;color:#0a1a3d;text-align:cent
 .logo{width:100%;max-width:340px;border-radius:18px}
 input{width:100%;max-width:540px;padding:16px;font-size:16px;border-radius:14px;border:2px solid #0a1a3d;box-sizing:border-box;margin:14px 0}
 .btn{display:block;max-width:540px;margin:12px auto;padding:18px;border-radius:16px;color:#fff;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:17px;cursor:pointer}
-.verify{background:linear-gradient(90deg,#0a1a3d,#b8860b)}.report{background:#e60000}.official{background:#0097b2}.gps{background:#4CAF50}
+.verify{background:linear-gradient(90deg,#0a1a3d,#b8860b)}.report{background:#e60000}.official{background:#0097b2}.gps{background:#4CAF50}.premium{background:linear-gradient(90deg,#b8860b,#ff9800)}
 .card{background:#fff;max-width:540px;margin:12px auto;padding:18px;border-radius:18px;text-align:left;line-height:1.6}
 .tag{background:#e6f7e6;color:#137333;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px}
 .notfound{background:#ffe6e6;color:#b00020}.qr{display:block;margin:14px auto;width:160px;height:160px}
@@ -19,15 +19,18 @@ input{width:100%;max-width:540px;padding:16px;font-size:16px;border-radius:14px;
 <h2>CONCESSIONS VERIFICATION</h2><p>Gold Mining Ghana</p>
 <p class="small"><b>OUR MISSION</b><br>To protect foreign investors from getting entangled in fake concessions, avoiding losses, burning of excavators, and extortionists.</p>
 <p class="small"><b>我们的使命</b><br>保护外国投资者，避免陷入虚假矿权纠纷，避免经济损失、挖掘机被焚烧以及敲诈勒索。</p>
-<button class="btn verify" onclick="show('searchBox')">SEARCH / VERIFY</button>
+<button class="btn verify" onclick="show('searchBox')">SEARCH / VERIFY - FREE</button>
 <div id="searchBox" class="section"><input id="q" placeholder="Search company, licence code, mine or district" oninput="search()"><button class="btn verify" onclick="search()">VERIFY NOW</button><div id="results"></div></div>
 <button class="btn gps" onclick="show('gpsBox')">GPS CHECK</button>
 <div id="gpsBox" class="section"><div class="card"><b>GPS CHECK</b><br>Enter coordinates to check against concession boundary.<br><input id="lat" placeholder="Latitude e.g. 6.6885"><input id="lng" placeholder="Longitude e.g. -1.6244"><button class="btn gps" onclick="gpsCheck()">CHECK GPS</button><p id="gpsResult"></p></div></div>
+<button class="btn premium" onclick="subscribe()">PREMIUM PROTECTION GH₵5,000/MONTH</button>
+<div class="card"><b>Free search:</b> Valid / Not Found only.<br><b>Premium gives:</b><br>✅ Unlimited detailed verification reports<br>✅ Check licence document / PDF from middleman<br>✅ GPS coordinates check<br>✅ Priority WhatsApp, English + Chinese<br>✅ Fake concession warning alerts<br>✅ Advice before paying chief / farmer / middleman</div>
 <a class="btn report" href="https://wa.me/233249473132?text=Hello%20G75%20CV%20APP%2C%20I%20want%20to%20report%20a%20suspected%20fake%20concession" target="_blank">REPORT FAKE ON WHATSAPP</a>
 <button class="btn official" onclick="confirmMincom()">CONFIRM ON MINERALS COMMISSION SITE</button>
 <p class="small">First checking from published Minerals Commission register. Final legal verification is Minerals Commission Ghana only. Do not pay based on this app alone.</p>
 <p class="slogan">...A Smile on Every Face<br><span style="font-size:13px;font-style:normal;color:#555;">By Dr. Kodie | General75</span></p>
 <p class="small">©️ G75CVAPP 2026</p>
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
 const raw=[
 ["PL-5/4/Vol.5","Bugudon 2 Company Limited"],["PL-6/303","Asanko Gold Ghana Limited"],["ML6/8","Asanko Gold Ghana Limited"],["MC.113/Vol.4","Ghana Manganese Company Limited"],["PL3/32","AUB International Ghana Limited"],["PL6/264","Owere Mines Ltd"],["RL2/191","China Zinzheng Ghana Friendliness Development Company Ltd"],["PL6/15","Perseus Mining Ghana Limited"],["PL3/30/Vol.3","Nevsum Resources Ltd"],["PL2/4","Golden Star (Wassa) Ltd"],["PL2/47","Golden Star (Wassa) Ltd"],["PL2/192/VOL.5","Adamus Resources Ghana Limited"],["PL2/387","Adamus Resources Ghana Limited"],["PL2/57","Adamus Resources Ghana Limited"],["PL2/18","Multi Wall Paper Sac"],["PL2/206","Xia Honghui Mining Company Limited and Amenfi Mining Company Limited"],["PL2/244","Crisphil Goldfields Limited"],["RL2/165","Gan He Mining Resources Development Company Ltd"],["ML-2/2","Gold Fields Ghana Limited"],["ML-2/3","Gold Fields Ghana Limited"],["ML2/5","Gold Fields Ghana Limited"],["ML5/2","Akoase Resources Limited"],["RL5/61","Amikoma Company Limited"],["PL6/122","Anglogold Ashanti (Ghana) Limited"],["PL6/22","Anglogold Ashanti (Ghana) Limited"],["PL2/538","Anglogold Ashanti (Ghana) Limited"],["PL6/8","Asanko Gold Ghana Limited"],["PL6/32","Asanko Gold Ghana Limited"],["PL6/370","BSD Mining Limited"],["PL6/369","BSD Mining Limited"],["ML-GH/114","Cayco Ghana Ltd"],["RL6/93","Charlie and Sons Company Ltd"],["PL2/156","Gold Fields Ghana Limited"],["ML2/4","Gold Fields Ghana Limited"],["PL7/112","Golden Team Mining Company Ltd"],["MC8/SF2","Great Consolidated Diamonds (Gh) Limited"],["ML6/7","Kibi Goldfields Limited"],["RL5/41","Mos Mining Company Limited"],["RL7/2","Newmont Ghana Gold Limited"],["RL5/51","Palazzo Mining Ghana Ltd"],["PL8/19","Savanna Cement Company Limited"],["PL9/29","Cardinal Namdini Mining Ltd"],["RL2/153","Swed Mining Ghana Ltd"],["RL5/14","West Africa Quarries Limited"],
@@ -38,24 +41,24 @@ function info(c){c=c.toLowerCase();
 if(c.includes('iduapriem'))return['Iduapriem Mine, Tarkwa','Gold','Western Region','Tarkwa Nsuaem','iduapriem tarkwa gold'];
 if(c.includes('anglogold'))return['Obuasi Mine','Gold','Ashanti Region','Obuasi','obuasi gold ashanti'];
 if(c.includes('gold fields')||c.includes('abosso'))return['Tarkwa / Damang Mine','Gold','Western Region','Tarkwa Nsuaem / Prestea Huni Valley','tarkwa damang abosso gold'];
-if(c.includes('newmont golden ridge'))return['Akyem Mine','Gold','Eastern Region','Bir im North / Akyem','akyem newmont gold ntronang'];
+if(c.includes('newmont golden ridge'))return['Akyem Mine','Gold','Eastern Region','Birim North / Akyem','akyem newmont gold ntronang'];
 if(c.includes('newmont'))return['Ahafo Mine','Gold','Ahafo Region','Asutifi / Tano North','ahafo kenyasi kenyase yamfo ntotoroso gold'];
 if(c.includes('great consolidated'))return['Akwatia / Akyem Oda','Diamond','Eastern Region','Denkyembour / Birim Central','akwatia akyem oda diamond gcd'];
 if(c.includes('asanko'))return['Obotan / Manso Nkran Mine','Gold','Ashanti Region','Amansie West','asanko obotan manso nkran gold'];
 if(c.includes('perseus'))return['Edikan Mine','Gold','Central Region','Upper Denkyira West','edikan perseus gold'];
 if(c.includes('golden star'))return['Wassa / Prestea Mine','Gold','Western Region','Wassa East / Prestea','wassa prestea bogoso gold'];
 if(c.includes('adamus'))return['Nzema Mine','Gold','Western Region','Ellembelle','nzema adamus nkroful gold'];
-if(c.includes('manganese'))return['Nsuta Mine','Manganese','Ashanti Region','Mpohor / Nsuta','nsuta manganese'];
+if(c.includes('manganese'))return['Nsuta Mine','Manganese','Ashanti Region','Nsuta','nsuta manganese'];
 if(c.includes('bauxite'))return['Awaso Mine','Bauxite','Western North Region','Bibiani Anhwiaso Bekwai','awaso bauxite'];
-if(c.includes('cardinal namdini'))return['Namdini Mine','Gold','Upper East Region','Talensi','namdini cardinal gold bolgatanga'];
-if(c.includes('mensin'))return['Bibiani Mine','Gold','Western North Region','Bibiani Anhwiaso Bekwai','bibiani gold'];
+if(c.includes('cardinal namdini'))return['Namdini Mine','Gold','Upper East Region','Talensi','namdini cardinal gold'];
+if(c.includes('mensin'))return['Bibiani Mine','Gold','Western North Region','Bibiani','bibiani gold'];
 if(c.includes('owere'))return['Owere Mine','Gold','Ashanti Region','See Minerals Commission','owere gold'];
-return['See Minerals Commission','See Minerals Commission','Ghana','See Minerals Commission',''];
-}
+return['See Minerals Commission','See Minerals Commission','Ghana','See Minerals Commission',''];}
 const data=raw.map(x=>{let i=info(x[1]);return{code:x[0],company:x[1],mine:i[0],mineral:i[1],region:i[2],district:i[3],kw:i[4],size:"Not in published list",granted:"Not in published list",expiry:"Not in published list",type:"Mining Lease",status:"Valid"}});
 function show(id){let e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block';if(id=='searchBox'&&e.style.display=='block')search()}
 function search(){let q=document.getElementById('q').value.toLowerCase().trim();let l=data.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));document.getElementById('results').innerHTML=l.length?l.map(x=>{let qr='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.origin+location.pathname+'?code='+x.code);return '<div class="card"><b>'+x.company+'</b><br><span class="tag">Valid</span><br><br>Licence Code: <b>'+x.code+'</b><br>Mine: '+x.mine+'<br>Mineral: '+x.mineral+'<br>Region: '+x.region+'<br>District: '+x.district+'<br>Concession Size: '+x.size+'<br>Date Granted: '+x.granted+'<br>Expiry Date: '+x.expiry+'<br>Type: '+x.type+'<img class="qr" src="'+qr+'"><p style="text-align:center" class="small">Scan QR to verify</p></div>'}).join(''):'<div class="card"><span class="tag notfound">Not Found</span><br><br>Not in published register. Do not pay.</div>'}
 function gpsCheck(){let a=document.getElementById('lat').value,b=document.getElementById('lng').value;document.getElementById('gpsResult').innerHTML=(!a||!b)?'Enter latitude and longitude.':'Coordinates: '+a+', '+b+'<br><b>Boundary check pending:</b> cadastre polygon data needed.'}
-function confirmMincom(){let q=document.getElementById('q').value.trim();if(!q){alert('Search company or licence code first');return}let url='https://www.mincom.gov.gh/list-of-minerals-licences/#:~:text='+encodeURIComponent(q);window.open(url,'_blank')}
+function confirmMincom(){let q=document.getElementById('q').value.trim();if(!q){alert('Search company or licence code first');return}window.open('https://www.mincom.gov.gh/list-of-minerals-licences/#:~:text='+encodeURIComponent(q),'_blank')}
+function subscribe(){let h=PaystackPop.setup({key:'pk_live_02a1015c3ab231d5949b8b64aa9fed612d8232fb',email:'guest'+Date.now()+'@g75cvapp.com',amount:500000,currency:'GHS',ref:'G75-'+Math.floor(Math.random()*1000000000),metadata:{custom_fields:[{display_name:'Product',variable_name:'product',value:'G75CVAPP Premium Protection'}]},callback:function(r){alert('Payment successful. Ref: '+r.reference);window.open('https://wa.me/233249473132?text=I%20paid%20G75CVAPP%20Premium%20Ref:%20'+r.reference)},onClose:function(){alert('Payment cancelled')}});h.openIframe()}
 let c=new URLSearchParams(location.search).get('code');if(c){document.getElementById('q').value=c;show('searchBox')}
 </script></body></html>
